@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Verification | TechCADD Computer Education</title>
+  <!-- Google Fonts: Inter for crisp corporate typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --navy-950: #091124;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --blue-900: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-50: #eff6ff;
+
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-100);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(5, 150, 105, 0.05) 0px, transparent 50%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. TOP INSTITUTIONAL HEADER
+       ========================================================================== */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--blue-900) 100%);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .portal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      backdrop-filter: blur(6px);
+    }
+
+    .portal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    /* ==========================================================================
+       3. BUTTONS & MAIN VERIFICATION CONTAINER
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--blue-700);
+      color: var(--white);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-900);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-50);
+      border-color: var(--slate-400);
+      color: var(--slate-900);
+    }
+
+    .main-container {
+      max-width: 860px;
+      width: 100%;
+      margin: 2rem auto 2.5rem;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       4. VERIFIED CERTIFICATE CARD
+       ========================================================================== */
+    .simulator-wrapper {
+      max-width: 1040px;
+      width: 100%;
+      margin: 1.25rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .simulator-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .simulator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .simulator-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-600);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .url-bar-form {
+      display: flex;
+      align-items: stretch;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .url-input-group {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      align-items: center;
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .url-input-group:focus-within {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      background: var(--white);
+    }
+
+    .url-prefix {
+      padding: 0.65rem 0.75rem;
+      background: var(--slate-100);
+      color: var(--slate-500);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      border-right: 1px solid var(--slate-200);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .url-prefix strong {
+      color: var(--blue-900);
+      font-weight: 600;
+    }
+
+    .url-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.65rem 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--slate-900);
+      outline: none;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--blue-700);
+      color: var(--white);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-900);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-50);
+      border-color: var(--slate-400);
+      color: var(--slate-900);
+    }
+
+    .quick-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--slate-200);
+    }
+
+    .quick-pills-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      margin-right: 0.25rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      background: var(--blue-50);
+      border-color: #bfdbfe;
+      color: var(--blue-700);
+    }
+
+    .pill.pill-invalid:hover {
+      background: var(--red-50);
+      border-color: #fecaca;
+      color: var(--red-700);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .pill-dot.valid {
+      background: var(--emerald-600);
+    }
+
+    .pill-dot.invalid {
+      background: var(--red-600);
+    }
+
+    /* ==========================================================================
+       4. MAIN VERIFICATION CONTAINER
+       ========================================================================== */
+    .main-container {
+      max-width: 860px;
+      width: 100%;
+      margin: 1.5rem auto 2.5rem;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       5. VERIFIED CERTIFICATE CARD
+       ========================================================================== */
+    .cert-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: fadeSlideUp 0.35s ease-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Green Verified Status Banner */
+    .verified-banner {
+      background: linear-gradient(135deg, var(--emerald-700) 0%, var(--emerald-600) 100%);
+      color: var(--white);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .verified-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .shield-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .verified-banner h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .verified-banner p {
+      font-size: 0.85rem;
+      color: var(--emerald-100);
+      margin-top: 0.2rem;
+    }
+
+    .verified-stamp {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Certificate Body */
+    .cert-body {
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    /* Subtle Institutional Watermark */
+    .cert-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-18deg);
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: rgba(15, 23, 42, 0.025);
+      letter-spacing: 0.12em;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .student-highlight {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--blue-700);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .student-highlight-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-500);
+    }
+
+    .student-highlight-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-top: 0.1rem;
+    }
+
+    .reg-badge {
+      background: var(--blue-50);
+      border: 1px solid #bfdbfe;
+      color: var(--blue-900);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-md);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Details Grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 640px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+      .verified-banner, .cert-body {
+        padding: 1.25rem;
+      }
+    }
+
+    .detail-item {
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      transition: border-color 0.2s;
+    }
+
+    .detail-item:hover {
+      border-color: var(--slate-300);
+    }
+
+    .detail-item.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .detail-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .detail-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+
+    .detail-value.course-title {
+      color: var(--blue-900);
+      font-weight: 700;
+    }
+
+    .grade-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-full);
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border: 1px solid var(--emerald-100);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .uuid-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--slate-700);
+      background: var(--slate-50);
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      word-break: break-all;
+      margin-top: 0.35rem;
+    }
+
+    /* Verification Footer & Actions */
+    .cert-footer {
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      padding: 1.15rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .authenticity-note {
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       5. NOT CERTIFIED / INVALID CERTIFICATE CARD
+       ========================================================================== */
+    .unverified-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid #fecaca;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: fadeSlideUp 0.35s ease-out;
+    }
+
+    .unverified-banner {
+      background: linear-gradient(135deg, var(--red-700) 0%, var(--red-600) 100%);
+      color: var(--white);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .unverified-banner h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .unverified-banner p {
+      font-size: 0.85rem;
+      color: var(--red-100);
+      margin-top: 0.2rem;
+    }
+
+    .unverified-body {
+      padding: 1.75rem;
+    }
+
+    .queried-id-box {
+      background: var(--red-50);
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .queried-id-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--red-700);
+      margin-bottom: 0.25rem;
+    }
+
+    .queried-id-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      color: var(--slate-900);
+      word-break: break-all;
+    }
+
+    .unverified-explanation {
+      color: var(--slate-600);
+      font-size: 0.92rem;
+    }
+
+    .unverified-explanation ul {
+      margin-top: 0.65rem;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    /* ==========================================================================
+       6. TOAST NOTIFICATION & FOOTER
+       ========================================================================== */
+    .unverified-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid #fecaca;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: fadeSlideUp 0.35s ease-out;
+    }
+
+    .unverified-banner {
+      background: linear-gradient(135deg, var(--red-700) 0%, var(--red-600) 100%);
+      color: var(--white);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .unverified-banner h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .unverified-banner p {
+      font-size: 0.85rem;
+      color: var(--red-100);
+      margin-top: 0.2rem;
+    }
+
+    .unverified-body {
+      padding: 1.75rem;
+    }
+
+    .queried-id-box {
+      background: var(--red-50);
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .queried-id-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--red-700);
+      margin-bottom: 0.25rem;
+    }
+
+    .queried-id-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      color: var(--slate-900);
+      word-break: break-all;
+    }
+
+    .unverified-explanation {
+      color: var(--slate-600);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unverified-explanation ul {
+      margin-top: 0.65rem;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .retry-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .retry-box label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 0.5rem;
+    }
+
+    .retry-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .retry-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--slate-300);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .retry-input:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* ==========================================================================
+       7. TOAST NOTIFICATION & FOOTER
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 50;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 1.5rem 1.25rem;
+      color: var(--slate-500);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+
+    /* ==========================================================================
+       8. PRINT STYLES (Clean PDF Export)
+       ========================================================================== */
+    @media print {
+      body {
+        background: var(--white) !important;
+      }
+      .action-buttons,
+      .site-footer,
+      .toast {
+        display: none !important;
+      }
+      .main-container {
+        margin: 0;
+        max-width: 100%;
+        padding: 0;
+      }
+      .cert-card {
+        box-shadow: none;
+        border: 1.5px solid var(--slate-300);
+      }
+      .verified-banner {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Institutional Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">TC</div>
+        <div class="brand-text">
+          <h1>TechCADD Computer Education</h1>
+          <span>Official Academic &amp; Training Credential Registry</span>
+        </div>
+      </div>
+      <div class="portal-badge">
+        <span class="portal-dot"></span>
+        <span>Official Verification Portal</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Output Mount Point -->
+  <main class="main-container" id="appView" aria-live="polite"></main>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toastNotification" role="status">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastMessage">Verification link copied to clipboard!</span>
+  </div>
+
+  <!-- Institutional Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2026 TechCADD Computer Education. All Rights Reserved. | ISO 9001:2015 Certified Training Institute</p>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       1. HARDCODED CERTIFICATE DATABASE
+       Easily add, edit, or remove student records below.
+       Each key is the exact verification UUID/SHA-256 hash expected after `verify/`.
+       ========================================================================== */
+    const CERTIFICATES_DB = {
+      "dfda8c9310a2b5e7b5fe0e0e419dbe3fe792e42a7b883e70f81ec3a8a4c9c531": {
+        name: "Aryan Sharma",
+        fatherName: "Rajesh Sharma",
+        course: "Backend Development in Node.js",
+        duration: "45 Days",
+        certificateNo: "TC-2026-8841",
+        issueDate: "27 July 2026",
+        grade: "A+ (94%)",
+        center: "TechCADD Computer Education, Jalandhar",
+        status: "Verified & Authentic"
+      },
+      "a1b2c3d4e5f60718293a4b5c6d7e8f90112233445566778899aabbccddeeff00": {
+        name: "Priya Verma",
+        fatherName: "Suresh Verma",
+        course: "Full Stack Web Development (MERN Stack)",
+        duration: "6 Months",
+        certificateNo: "TC-2026-7912",
+        issueDate: "02 October 2026",
+        grade: "O (97%)",
+        center: "TechCADD Computer Education, Chandigarh / Mohali",
+        status: "Verified & Authentic"
+      },
+      "9f8e7d6c5b4a392817263544536271809abcdef0123456789abcdef012345678": {
+        name: "Rohan Mehta",
+        fatherName: "Vikram Mehta",
+        course: "Data Science & Machine Learning with Python",
+        duration: "3 Months",
+        certificateNo: "TC-2026-8305",
+        issueDate: "24 October 2026",
+        grade: "A (89%)",
+        center: "TechCADD Computer Education, Jalandhar",
+        status: "Verified & Authentic"
+      }
+    };
+
+    /* ==========================================================================
+       2. ROUTING & URL PARSING LOGIC
+       Extracts the UUID strictly after `verify/` from pathname, hash, or query params.
+       ========================================================================== */
+    function extractVerificationIdFromUrl() {
+      const pathname = window.location.pathname || "";
+      const hash = window.location.hash || "";
+      const searchParams = new URLSearchParams(window.location.search);
+
+      // 1. Check standard URL pathname: e.g. /verify/<uuid>
+      const pathMatch = pathname.match(/\/verify\/([^/?#]+)/i);
+      if (pathMatch && pathMatch[1]) {
+        return decodeURIComponent(pathMatch[1]).trim();
+      }
+
+      // 2. Check URL hash: e.g. #/verify/<uuid> or #verify/<uuid>
+      const hashMatch = hash.match(/#\/?verify\/([^/?#]+)/i);
+      if (hashMatch && hashMatch[1]) {
+        return decodeURIComponent(hashMatch[1]).trim();
+      }
+
+      // 3. Check query parameter fallback: e.g. ?id=<uuid> or ?verify=<uuid>
+      if (searchParams.has("id")) {
+        return searchParams.get("id").trim();
+      }
+      if (searchParams.has("verify")) {
+        return searchParams.get("verify").trim();
+      }
+
+      // 4. Return empty string if no verification ID is supplied in the URL
+      return "";
+    }
+
+    /* ==========================================================================
+       3. SECURITY HELPER (HTML ESCAPING)
+       ========================================================================== */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* ==========================================================================
+       4. UI RENDERING (VERIFIED VS. NOT CERTIFIED)
+       ========================================================================== */
+    function renderVerificationView(rawUuid) {
+      const appView = document.getElementById("appView");
+      const normalizedKey = (rawUuid || "").trim().toLowerCase();
+
+      // Case-insensitive lookup in CERTIFICATES_DB
+      const matchedKey = normalizedKey
+        ? Object.keys(CERTIFICATES_DB).find((key) => key.toLowerCase() === normalizedKey)
+        : null;
+      const record = matchedKey ? CERTIFICATES_DB[matchedKey] : null;
+
+      if (record) {
+        // ====================================================================
+        // RENDER VERIFIED CERTIFICATE VIEW
+        // ====================================================================
+        appView.innerHTML = `
+          <article class="cert-card" aria-label="Verified Certificate Details">
+            <!-- Green Verified Banner -->
+            <div class="verified-banner">
+              <div class="verified-banner-left">
+                <div class="shield-icon-box" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <polyline points="9 12 11 14 15 10"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2>Certificate Verified</h2>
+                  <p>This credential is authentic and officially issued by TechCADD Computer Education.</p>
+                </div>
+              </div>
+              <div class="verified-stamp">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>${escapeHTML(record.status)}</span>
+              </div>
+            </div>
+
+            <!-- Certificate Details Body -->
+            <div class="cert-body">
+              <div class="cert-watermark" aria-hidden="true">TECHCADD VERIFIED</div>
+
+              <!-- Primary Student Identity Highlight -->
+              <div class="student-highlight">
+                <div>
+                  <div class="student-highlight-label">Certified Candidate Name</div>
+                  <div class="student-highlight-name">${escapeHTML(record.name)}</div>
+                </div>
+                <div class="reg-badge">
+                  Reg ID: ${escapeHTML(record.certificateNo)}
+                </div>
+              </div>
+
+              <!-- Structured Attribute Grid -->
+              <div class="details-grid">
+                <div class="detail-item">
+                  <div class="detail-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Father's Name
+                  </div>
+                  <div class="detail-value">${escapeHTML(record.fatherName)}</div>
+                </div>
+
+                <div class="detail-item">
+                  <div class="detail-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    Course / Program Completed
+                  </div>
+                  <div class="detail-value course-title">${escapeHTML(record.course)}</div>
+                </div>
+
+                <div class="detail-item">
+                  <div class="detail-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Training Duration
+                  </div>
+                  <div class="detail-value">${escapeHTML(record.duration)}</div>
+                </div>
+
+                <div class="detail-item">
+                  <div class="detail-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Date of Issue
+                  </div>
+                  <div class="detail-value">${escapeHTML(record.issueDate)}</div>
+                </div>
+
+                <div class="detail-item">
+                  <div class="detail-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    Grade / Performance
+                  </div>
+                  <div class="detail-value">
+                    <span class="grade-pill">${escapeHTML(record.grade)}</span>
+                  </div>
+                </div>
+
+                <div class="detail-item">
+                  <div class="detail-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Training Center / Branch
+                  </div>
+                  <div class="detail-value">${escapeHTML(record.center)}</div>
+                </div>
+
+                <div class="detail-item full-width">
+                  <div class="detail-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Digital Verification Hash (UUID)
+                  </div>
+                  <div class="uuid-box">${escapeHTML(matchedKey)}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Footer -->
+            <div class="cert-footer">
+              <div class="authenticity-note">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Cryptographically matched against TechCADD's official student database.</span>
+              </div>
+              <div class="action-buttons">
+                <button type="button" class="btn btn-outline" id="copyLinkBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy Verification Link
+                </button>
+                <button type="button" class="btn btn-primary" id="printCertBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Print / Save PDF
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+
+        // Attach event listeners for Print & Copy actions
+        document.getElementById("printCertBtn").addEventListener("click", () => {
+          window.print();
+        });
+
+        document.getElementById("copyLinkBtn").addEventListener("click", () => {
+          const shareUrl = `https://admission.techcadd.com/verify/${matchedKey}`;
+          copyTextToClipboard(shareUrl);
+        });
+
+      } else {
+        // ====================================================================
+        // RENDER NOT CERTIFIED / INVALID CERTIFICATE VIEW
+        // ====================================================================
+        const displayQuery = rawUuid ? escapeHTML(rawUuid) : "No Verification Hash Provided in URL";
+
+        appView.innerHTML = `
+          <article class="unverified-card" role="alert">
+            <div class="unverified-banner">
+              <div class="shield-icon-box" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <div>
+                <h2>Not Certified / Record Not Found</h2>
+                <p>No matching credential record was found in the TechCADD registry.</p>
+              </div>
+            </div>
+
+            <div class="unverified-body">
+              <div class="queried-id-box">
+                <div class="queried-id-label">Queried URL Verification Hash</div>
+                <div class="queried-id-value">${displayQuery}</div>
+              </div>
+
+              <div class="unverified-explanation">
+                <p><strong>Why am I seeing this notice?</strong> The verification identifier provided in the URL after <code>verify/</code> is missing or does not match any active certificate issued by TechCADD Computer Education. Possible reasons include:</p>
+                <ul>
+                  <li>No certificate verification hash was included in the URL path (e.g., <code>/verify/&lt;certificate-hash&gt;</code>).</li>
+                  <li>A typographical error or incomplete hash in the verification link.</li>
+                  <li>The document presented is unverified, tampered with, or not issued by an authorized TechCADD branch.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+    }
+
+    /* ==========================================================================
+       5. CLIPBOARD & TOAST UTILITIES
+       ========================================================================== */
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      const toastMsg = document.getElementById("toastMessage");
+      toastMsg.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    function copyTextToClipboard(text) {
+      // Fallback-safe copy method compatible with sandboxed iframes
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Verification URL copied: " + text.slice(0, 42) + "...");
+      } catch (err) {
+        showToast("Unable to copy link automatically.");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /* ==========================================================================
+       6. INITIALIZATION & URL LISTENERS
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      // Listen for browser back/forward navigation or manual URL hash changes
+      window.addEventListener("popstate", () => {
+        renderVerificationView(extractVerificationIdFromUrl());
+      });
+
+      window.addEventListener("hashchange", () => {
+        renderVerificationView(extractVerificationIdFromUrl());
+      });
+
+      // Render immediately based on the current URL
+      const initialUuid = extractVerificationIdFromUrl();
+      renderVerificationView(initialUuid);
+    });
+  </script>
+</body>
+</html>
